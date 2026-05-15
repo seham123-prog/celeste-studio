@@ -1,0 +1,66 @@
+/* Classes page styles */
+
+.classes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.class-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  background-color: #FAF1E8; /* palette light background */
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.class-card:nth-child(even) {
+  flex-direction: row-reverse;
+  background-color: #F7BECC; /* palette alternate color */
+}
+
+.class-image {
+  width: 300px;
+  max-width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.class-info {
+  flex: 1;
+}
+
+.class-info h2 {
+  color: #393D3B; /* dark accent from palette */
+  margin-bottom: 1rem;
+}
+
+.class-info ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  color: #393D3B;
+}
+
+@media (max-width: 768px) {
+  .class-card {
+    flex-direction: column !important;
+  }
+  .class-image {
+    width: 100%;
+  }
+}
+
+.class-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.class-card:hover .class-image {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}

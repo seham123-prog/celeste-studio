@@ -1,0 +1,39 @@
+.schedule-images-wrapper {
+  overflow: hidden;
+  width: 100%;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.schedule-images-track {
+  display: flex;
+  animation: scroll 25s linear infinite;
+}
+
+.schedule-image-box {
+  flex: 0 0 auto;
+  width: 250px;        /* consistent width */
+  margin-right: 1rem;
+  text-align: center;
+}
+
+.schedule-image {
+  width: 100%;
+  height: 250px;       /* consistent height */
+  object-fit: cover;   /* crop/fit images nicely */
+  border-radius: 10px;
+}
+
+.book-btn {
+  background-color: #f7becc;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
