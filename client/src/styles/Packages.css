@@ -1,0 +1,145 @@
+.packages-page {
+  min-height: 100vh;
+  background: #FAF1E8;
+  padding: 5rem 2rem;
+}
+
+.packages-label {
+  text-align: center;
+  color: #393D3B;
+  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.packages-title {
+  text-align: center;
+  color: #393D3B;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  margin-bottom: 4rem;
+}
+
+.packages-grid {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.package-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(194, 183, 171, 0.35);
+  border-radius: 32px;
+  padding: 2.4rem;
+  box-shadow: 0 20px 55px rgba(57, 61, 59, 0.08);
+  transition: all 0.35s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 70px rgba(57, 61, 59, 0.13);
+}
+
+.package-header h2 {
+  color: #393D3B;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.package-header p {
+  color: rgba(57, 61, 59, 0.65);
+  margin-bottom: 2rem;
+}
+
+.package-list {
+  background: rgba(250, 241, 232, 0.8);
+  border-radius: 22px;
+  padding: 1.4rem;
+}
+
+.package-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(57, 61, 59, 0.15);
+}
+
+.package-item:last-child {
+  border-bottom: none;
+}
+
+.package-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.package-item h3 {
+  color: #393D3B;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.expiry-text {
+  color: rgba(57, 61, 59, 0.55);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+.package-item strong {
+  color: #393D3B;
+  white-space: nowrap;
+  font-size: 1.05rem;
+}
+
+.package-notes {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(57, 61, 59, 0.12);
+}
+
+.package-notes h4 {
+  color: #393D3B;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.package-notes p {
+  color: rgba(57, 61, 59, 0.75);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 0.7rem;
+}
+
+.package-btn {
+  width: 100%;
+  margin-top: 1.8rem;
+  background: #F7BECC;
+  color: #393D3B;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem;
+  font-weight: 400;
+  transition: all 0.3s ease;
+}
+
+.package-btn:hover {
+  background: #C2CFC7;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .package-card {
+    padding: 2rem;
+  }
+}

@@ -7,11 +7,18 @@ import "../styles/Classes.css";
 import airYogaImg from "../assets/aerial-room.png";
 import reformerPilatesImg from "../assets/pilates-room.png";
 import matYogaImg from "../assets/yoga-room.png";
+import wellnessImg from "../assets/wellness.png";
+import stretchImg from "../assets/stretch.png";
 
 const classesData = [
   {
     name: "Air Yoga",
     image: airYogaImg,
+    duration: "60 mins",
+    level: "Intermediate",
+    category: "Mind & Body",
+    description:
+      "A calming aerial practice designed to improve flexibility, posture, and full-body control while reducing stress.",
     benefits: [
       "Improves flexibility",
       "Enhances core strength",
@@ -21,6 +28,11 @@ const classesData = [
   {
     name: "Reformer Pilates",
     image: reformerPilatesImg,
+    duration: "50 mins",
+    level: "All Levels",
+    category: "Strength",
+    description:
+      "A controlled reformer-based workout focused on alignment, endurance, and mindful movement.",
     benefits: [
       "Strengthens muscles",
       "Improves posture",
@@ -30,6 +42,11 @@ const classesData = [
   {
     name: "Mat Yoga Vinyasa",
     image: matYogaImg,
+    duration: "45 mins",
+    level: "Beginner Friendly",
+    category: "Flow",
+    description:
+      "A smooth flowing yoga session combining breathwork and movement to improve balance and focus.",
     benefits: [
       "Increases flexibility",
       "Promotes mindfulness",
@@ -38,7 +55,12 @@ const classesData = [
   },
   {
     name: "Wellness Flow",
-    image: airYogaImg, // placeholder
+    image: wellnessImg,
+    duration: "55 mins",
+    level: "All Levels",
+    category: "Wellness",
+    description:
+      "A restorative class blending gentle movement, stretching, and relaxation techniques.",
     benefits: [
       "Boosts energy",
       "Encourages relaxation",
@@ -47,7 +69,12 @@ const classesData = [
   },
   {
     name: "Mind & Body Stretch",
-    image: reformerPilatesImg, // placeholder
+    image: stretchImg,
+    duration: "40 mins",
+    level: "Beginner",
+    category: "Recovery",
+    description:
+      "A guided stretching session focused on mobility, tension release, and body awareness.",
     benefits: [
       "Relieves tension",
       "Enhances flexibility",
@@ -59,7 +86,9 @@ const classesData = [
 const Classes = () => {
   return (
     <main style={{ padding: "2rem" }}>
-      <h1 style={{ textAlign: "center", marginBottom: "3rem" }}>Our Classes</h1>
+      <h1 style={{ textAlign: "center", marginBottom: "3rem" }}>
+        Our Classes
+      </h1>
 
       <div className="classes-container">
         {classesData.map((cls, index) => (
@@ -69,14 +98,24 @@ const Classes = () => {
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
+            transition={{ duration: 0.6, delay: index * 0.15 }}
           >
             <img src={cls.image} alt={cls.name} className="class-image" />
+
             <div className="class-info">
+              <div className="class-meta">
+                <span>{cls.category}</span>
+                <span>{cls.duration}</span>
+                <span>{cls.level}</span>
+              </div>
+
               <h2>{cls.name}</h2>
+
+              <p className="class-description">{cls.description}</p>
+
               <ul>
-                {cls.benefits.map((b, i) => (
-                  <li key={i}>{b}</li>
+                {cls.benefits.map((benefit, i) => (
+                  <li key={i}>{benefit}</li>
                 ))}
               </ul>
             </div>

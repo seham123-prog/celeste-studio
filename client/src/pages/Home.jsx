@@ -1,26 +1,58 @@
 import { Link } from 'react-router-dom';
 import { Container, Row, Col, Button } from 'react-bootstrap';
+import { BadgeCheck, Leaf, HeartHandshake } from 'lucide-react';
+import homeImg from '../assets/home.png';
+import '../styles/Home.css';
 
 export default function Home() {
+  const features = [
+    {
+      icon: <BadgeCheck size={28} strokeWidth={1.5} color="#C2B7AB" />,
+      title: 'Expert Instructors',
+      desc: 'Certified yoga and pilates teachers guiding every class with care, technique, and mindful attention.'
+    },
+    {
+      icon: <Leaf size={28} strokeWidth={1.5} color="#C2B7AB" />,
+      title: 'Luxury Wellness Spaces',
+      desc: 'Soft interiors, calming light, and peaceful studio rooms designed to help you reset and reconnect.'
+    },
+    {
+      icon: <HeartHandshake size={28} strokeWidth={1.5} color="#C2B7AB" />,
+      title: 'Mindful Community',
+      desc: 'A warm and supportive environment where movement, balance, and wellbeing feel personal.'
+    }
+  ];
+
   return (
     <>
-      {/* Hero Section */}
-      <section style={{ background: 'var(--charcoal)', color: 'white', minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
+      <section
+        className="home-hero"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url(${homeImg})`
+        }}
+      >
         <Container>
           <Row className="align-items-center">
             <Col md={7}>
-              <p style={{ letterSpacing: '0.3em', color: 'var(--dusty)', fontSize: '0.85rem' }}>PILATES · YOGA · WELLNESS</p>
-              <h1 style={{ fontSize: 'clamp(3rem, 8vw, 7rem)', lineHeight: 1.05, marginBottom: '1.5rem' }}>
-                Find Your<br /><em>Celeste</em>
+              <p className="hero-label">PILATES · YOGA · WELLNESS</p>
+
+              <h1 className="hero-title">
+                Find Your
+                <br />
+                <em>Celeste</em>
               </h1>
-              <p style={{ color: '#aaa', maxWidth: 480, marginBottom: '2rem', fontSize: '1.1rem' }}>
-                A sanctuary for movement, breath, and renewal. Join us for pilates and yoga classes designed for every body.
+
+              <p className="hero-text">
+                A sanctuary for movement, breath, and renewal. Join us for
+                pilates and yoga classes designed for every body.
               </p>
+
               <div className="d-flex gap-3 flex-wrap">
-                <Button as={Link} to="/classes" style={{ background: 'var(--sage)', border: 'none', padding: '0.8rem 2rem', borderRadius: 0 }}>
+                <Button as={Link} to="/classes" className="hero-btn-primary">
                   Explore Classes
                 </Button>
-                <Button as={Link} to="/register" variant="outline-light" style={{ padding: '0.8rem 2rem', borderRadius: 0 }}>
+
+                <Button as={Link} to="/register" variant="outline-light" className="hero-btn-secondary">
                   Join Now
                 </Button>
               </div>
@@ -29,23 +61,39 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Features Section */}
-      <section style={{ background: 'var(--cream)', padding: '5rem 0' }}>
-        <Container>
-          <Row className="text-center mb-5">
-            <Col><h2>Why Celeste Studio?</h2></Col>
+      <section className="features-section">
+        <div className="features-bg-word">WELLNESS</div>
+
+        <Container className="features-content">
+          <Row className="mb-5 align-items-end">
+            <Col md={6}>
+              <p className="features-label">WHY CELESTE</p>
+
+              <h2 className="features-title">
+                More than a studio.
+                <br />
+                A calmer ritual.
+              </h2>
+            </Col>
+
+            <Col md={5} className="ms-auto">
+              <p className="features-intro">
+                Celeste brings together thoughtful movement, soft interiors,
+                and expert guidance to create a wellness experience that feels
+                personal, grounded, and beautifully intentional.
+              </p>
+            </Col>
           </Row>
+
           <Row className="g-4">
-            {[
-              { icon: '🧘', title: 'Expert Instructors', desc: 'Certified yoga & pilates teachers with years of experience.' },
-              { icon: '🌿', title: 'All Levels Welcome', desc: 'From beginners to advanced, we have a class for you.' },
-              { icon: '✨', title: 'Mindful Community', desc: 'Join a warm, supportive community focused on wellbeing.' }
-            ].map((f, i) => (
+            {features.map((feature, i) => (
               <Col md={4} key={i}>
-                <div style={{ textAlign: 'center', padding: '2rem', background: 'white', borderTop: '3px solid var(--sage)', height: '100%' }}>
-                  <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>{f.icon}</div>
-                  <h4>{f.title}</h4>
-                  <p style={{ color: '#666', fontSize: '0.95rem' }}>{f.desc}</p>
+                <div className="feature-card">
+                  <div className="feature-icon">{feature.icon}</div>
+
+                  <h4>{feature.title}</h4>
+
+                  <p>{feature.desc}</p>
                 </div>
               </Col>
             ))}

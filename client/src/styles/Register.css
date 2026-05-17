@@ -1,0 +1,129 @@
+.register-page {
+  background: #FAF1E8;
+  overflow: hidden;
+}
+
+.register-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.register-left {
+  background:
+    linear-gradient(rgba(57,61,59,0.32), rgba(57,61,59,0.32)),
+    url("../assets/join.png");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.register-label {
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.register-left h1 {
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-family: var(--font-display);
+  margin-bottom: 1.5rem;
+  line-height: 1.15;
+}
+
+.register-text {
+  line-height: 1.8;
+  color: rgba(255,255,255,0.9);
+  max-width: 520px;
+  font-size: 1.05rem;
+}
+
+.register-features {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.register-right {
+  padding: 5rem 6rem;
+  background: #FAF1E8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.register-right h2 {
+  color: #393D3B;
+  margin-bottom: 2rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+}
+
+.form-label {
+  color: #393D3B;
+  font-weight: 500;
+}
+
+.form-control,
+.form-select {
+  border: none !important;
+  background: rgba(255,255,255,0.85) !important;
+  padding: 0.9rem 1rem !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border: 1px solid #F7BECC !important;
+  box-shadow: 0 0 0 0.15rem rgba(247,190,204,0.25) !important;
+}
+
+.register-btn {
+  width: 100%;
+  background: #F7BECC !important;
+  border: none !important;
+  color: #393D3B !important;
+  padding: 0.95rem !important;
+  border-radius: 999px !important;
+  font-weight: 400 !important;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  background: #C2CFC7 !important;
+  transform: translateY(-2px);
+}
+
+.login-text {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: rgba(57,61,59,0.7);
+}
+
+.login-text span {
+  color: #393D3B;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (max-width: 992px) {
+  .register-card {
+    grid-template-columns: 1fr;
+  }
+
+  .register-left,
+  .register-right {
+    padding: 2.5rem;
+  }
+
+  .register-left {
+    min-height: 420px;
+  }
+}
