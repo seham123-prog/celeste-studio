@@ -5,6 +5,7 @@ import "../styles/Register.css";
 
 export default function Register() {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   // 1. State to hold the form data
   const [formData, setFormData] = useState({
@@ -20,24 +21,56 @@ export default function Register() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // 3. Form Submission & Validation (Rubric Requirement!)
-  const handleRegister = (e) => {
+  // 3. Form Submission Handler to communicate with our Backend
+  const handleRegister = async (e) => {
     e.preventDefault();
 
-    // Check if password is long enough
+    // Frontend Validation
     if (formData.password.length < 6) {
       alert("Validation Error: Password must be at least 6 characters long.");
       return;
     }
 
-    // Check if passwords match
     if (formData.password !== formData.confirmPassword) {
       alert("Validation Error: Passwords do not match. Please try again.");
       return;
     }
 
-    alert(`Welcome to Celeste Studio, ${formData.name}!`);
-    navigate('/'); 
+    setLoading(true);
+
+    // Bundle data up for the backend
+    const userData = {
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+      preferredClass: formData.preferredClass // Sent along in case your database model tracks it!
+    };
+
+    try {
+      // Sending a POST network request to your Auth Microservice running on port 5001
+      const response = await fetch('http://localhost:5001/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert(`🎉 Welcome to Celeste Studio, ${formData.name}! Your account was created successfully.`);
+        navigate('/login'); // Successfully routes you to your brand new Login page!
+      } else {
+        // Displays custom error messages sent back by your database (like duplicate email checks)
+        alert(data.message || 'Registration failed.');
+      }
+    } catch (error) {
+      console.error('Frontend Network Error:', error);
+      alert('❌ Could not connect to the backend server. Make sure your Auth Service is running on port 5001!');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -112,7 +145,6 @@ export default function Register() {
                     />
                   </Form.Group>
 
-                  {/* Added Confirm Password for validation */}
                   <Form.Group className="mb-3">
                     <Form.Label>Confirm Password</Form.Label>
                     <Form.Control
@@ -140,14 +172,13 @@ export default function Register() {
                     </Form.Select>
                   </Form.Group>
 
-                  <Button type="submit" className="register-btn">
-                    Join Now
+                  <Button type="submit" className="register-btn" disabled={loading}>
+                    {loading ? 'Joining...' : 'Join Now'}
                   </Button>
                 </Form>
 
-                {/* Changed this to route back to Home since we removed Login */}
                 <p className="login-text">
-                  Changed your mind? <Link to="/">Return Home</Link>
+                  Already have an account? <Link to="/login">Log In</Link>
                 </p>
               </div>
             </div>

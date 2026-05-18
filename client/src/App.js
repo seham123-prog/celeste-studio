@@ -14,6 +14,8 @@ import Register from "./pages/Register";
 import Packages from "./pages/Packages";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
+import Login from './pages/Login';
+import AdminDashboard from './pages/AdminDashboard';
 
 function App() {
   return (
@@ -23,17 +25,19 @@ function App() {
         
         <main className="flex-grow-1">
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/instructors" element={<Instructors />} />
-            <Route path="/schedule" element={<Schedule />} />
-            <Route path="/classes" element={<Classes />} /> {/* <-- Classes route */}
-            <Route path="/booking" element={<BookingDetails />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/packages" element={<Packages />} />
-<Route path="/checkout" element={<Checkout />} />
-<Route path="/confirmation" element={<Confirmation />} />
-          </Routes>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/instructors" element={<Instructors />} />
+          <Route path="/schedule" element={<Schedule />} />
+          <Route path="/classes" element={<Classes />} />
+          <Route path="/booking" element={<BookingDetails />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/packages" element={<Packages />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/confirmation" element={<Confirmation />} />
+        </Routes>
         </main>
 
         <Footer />
